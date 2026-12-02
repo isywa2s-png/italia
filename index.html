@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>ITALIA | TPS Football</title>
+
+    <meta name="description" content="Portal oficial da Seleção Italiana de TPS Football. Elenco, temporadas, estatísticas, conquistas e notícias.">
+    <meta name="theme-color" content="#101512">
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         TELA DE CARREGAMENTO
+    =========================================== -->
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <img src="assets/italia.png" alt="Itália" class="loading-logo">
+            <div class="loading-line"></div>
+            <span>ITALIA TPS FOOTBALL</span>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         NOTIFICAÇÕES
+    =========================================== -->
+
+    <div id="toast-container" class="toast-container"></div>
+
+
+    <!-- ==========================================
+         ESTRUTURA PRINCIPAL
+    =========================================== -->
+
+    <div class="app-container">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="brand-area">
+
+                    <img src="assets/italia.png" alt="Escudo da Itália" class="brand-logo">
+
+                    <div class="brand-text">
+                        <h1>ITALIA</h1>
+                        <span>TPS FOOTBALL</span>
+                    </div>
+
+                </div>
+
+                <button class="sidebar-close" id="sidebar-close" aria-label="Fechar menu">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- IDENTIFICAÇÃO DA SELEÇÃO -->
+
+            <div class="sidebar-country">
+
+                <div class="country-flag">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="country-info">
+                    <strong>REPUBBLICA ITALIANA</strong>
+                    <small>SELEÇÃO NACIONAL</small>
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <nav class="sidebar-navigation">
+
+                <span class="nav-section-title">MENU PRINCIPAL</span>
+
+                <button class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">◈</span>
+                    <span>Central</span>
+                    <span class="nav-indicator"></span>
+                </button>
+
+                <button class="nav-link" data-page="jogadores">
+                    <span class="nav-icon">♙</span>
+                    <span>Calciatori</span>
+                </button>
+
+                <button class="nav-link" data-page="estatisticas">
+                    <span class="nav-icon">▥</span>
+                    <span>Performance</span>
+                </button>
+
+                <button class="nav-link" data-page="temporadas">
+                    <span class="nav-icon">◷</span>
+                    <span>Stagioni</span>
+                </button>
+
+                <button class="nav-link" data-page="trofeus">
+                    <span class="nav-icon">♜</span>
+                    <span>Palmarès</span>
+                </button>
+
+                <button class="nav-link" data-page="noticias">
+                    <span class="nav-icon">▤</span>
+                    <span>Notizie</span>
+                </button>
+
+
+                <div class="nav-divider"></div>
+
+                <span class="nav-section-title">FEDERAZIONE</span>
+
+                <button class="nav-link" data-page="informacoes">
+                    <span class="nav-icon">◎</span>
+                    <span>Informações</span>
+                </button>
+
+            </nav>
+
+
+            <!-- RODAPÉ DO MENU -->
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-footer-line"></div>
+
+                <div class="sidebar-footer-content">
+
+                    <div class="footer-flag">🇮🇹</div>
+
+                    <div>
+                        <strong>ITALIA TPS</strong>
+                        <small>Uma história de glória.</small>
+                    </div>
+
+                </div>
+
+                <span class="sidebar-copyright">
+                    © ITALIA TPS FOOTBALL
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- FUNDO DO MENU MOBILE -->
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+
+        <!-- ==========================================
+             CONTEÚDO PRINCIPAL
+        =========================================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>ITALIA</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong id="breadcrumb-current">CENTRAL</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="season-indicator">
+                        <span class="status-dot"></span>
+                        <span>TEMPORADA</span>
+                        <strong id="topbar-season">S1</strong>
+                    </div>
+
+                    <button class="admin-access" id="admin-open">
+                        <span class="admin-icon">♙</span>
+                        <span>ADMINISTRAÇÃO</span>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ======================================
+                 PÁGINAS
+            ======================================= -->
+
+            <div class="page-container">
+
+
+                <!-- ==================================
+                     01. CENTRAL / DASHBOARD
+                =================================== -->
+
+                <section class="page active" id="page-dashboard">
+
+                    <!-- HERO -->
+
+                    <div class="hero-section">
+
+                        <div class="hero-background"></div>
+
+                        <div class="hero-content">
+
+                            <div class="hero-label">
+                                <span class="hero-label-line"></span>
+                                FEDERAZIONE TPS FOOTBALL
+                            </div>
+
+                            <h2>
+                                FORZA<br>
+                                <span>ITALIA.</span>
+                            </h2>
+
+                            <p>
+                                Uma seleção. Uma identidade. Uma história que continua sendo escrita.
+                            </p>
+
+                            <div class="hero-actions">
+
+                                <button class="btn-primary" data-navigate="jogadores">
+                                    CONHEÇA O ELENCO
+                                    <span>→</span>
+                                </button>
+
+                                <button class="btn-secondary" data-navigate="trofeus">
+                                    NOSSA HISTÓRIA
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="hero-emblem">
+                            <img src="assets/italia.png" alt="Escudo da Itália">
+                        </div>
+
+
+                        <div class="hero-season">
+
+                            <span>STAGIONE ATTUALE</span>
+
+                            <strong id="hero-season">S1</strong>
+
+                            <small>TPS FOOTBALL</small>
+
+                        </div>
+
+
+                        <div class="hero-bottom">
+                            <span>ITALIA</span>
+                            <span>NAZIONALE DI CALCIO</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMAÇÕES RÁPIDAS -->
+
+                    <div class="dashboard-intro">
+
+                        <div>
+                            <span class="section-kicker">PANORAMA NAZIONALE</span>
+                            <h2>Central da seleção</h2>
+                            <p>Acompanhe tudo sobre a Itália em uma única plataforma.</p>
+                        </div>
+
+                        <div class="dashboard-season-label">
+                            <span>ANO ESPORTIVO</span>
+                            <strong id="dashboard-season">S1</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="stats-overview">
+
+                        <article class="overview-card">
+
+                            <div class="overview-card-top">
+                                <span>ELENCO ATUAL</span>
+                                <span class="overview-icon">♙</span>
+                            </div>
+
+                            <strong id="dashboard-players">0</strong>
+
+                            <small>Jogadores cadastrados</small>
+
+                        </article>
+
+
+                        <article class="overview-card">
+
+                            <div class="overview-card-top">
+                                <span>CONVOCADOS</span>
+                                <span class="overview-icon">✦</span>
+                            </div>
+
+                            <strong id="dashboard-called">0</strong>
+
+                            <small>Jogadores convocados</small>
+
+                        </article>
+
+
+                        <article class="overview-card">
+
+                            <div class="overview-card-top">
+                                <span>PARTIDAS</span>
+                                <span class="overview-icon">⚽</span>
+                            </div>
+
+                            <strong id="dashboard-matches">0</strong>
+
+                            <small>Jogos disputados</small>
+
+                        </article>
+
+
+                        <article class="overview-card">
+
+                            <div class="overview-card-top">
+                                <span>CONQUISTAS</span>
+                                <span class="overview-icon">♜</span>
+                            </div>
+
+                            <strong id="dashboard-trophies">0</strong>
+
+                            <small>Títulos conquistados</small>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- DESTAQUES -->
+
+                    <div class="dashboard-grid">
+
+
+                        <!-- INFORMAÇÕES DA SELEÇÃO -->
+
+                        <article class="dashboard-panel national-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <span class="section-kicker">IDENTITÀ NAZIONALE</span>
+                                    <h3>A seleção italiana</h3>
+                                </div>
+
+                                <span class="italian-symbol">🇮🇹</span>
+
+                            </div>
+
+
+                            <div class="national-profile">
+
+                                <img src="assets/italia.png" alt="Escudo da Itália">
+
+                                <div>
+                                    <strong>ITALIA</strong>
+                                    <span>Seleção Nacional TPS</span>
+                                    <small>Itália · Europa</small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="national-information">
+
+                                <div>
+                                    <span>Presidente</span>
+                                    <strong id="club-president">Koee_annaa</strong>
+                                </div>
+
+                                <div>
+                                    <span>Administrador</span>
+                                    <strong>Lemos</strong>
+                                </div>
+
+                                <div>
+                                    <span>Modalidade</span>
+                                    <strong>TPS Futebol de Rua</strong>
+                                </div>
+
+                                <div>
+                                    <span>Temporada atual</span>
+                                    <strong id="national-season">S1</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- RESUMO ESPORTIVO -->
+
+                        <article class="dashboard-panel performance-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <span class="section-kicker">RENDIMENTO</span>
+                                    <h3>Performance</h3>
+                                </div>
+
+                                <button class="text-action" data-navigate="estatisticas">
+                                    VER TUDO →
+                                </button>
+
+                            </div>
+
+
+                            <div class="performance-number">
+
+                                <div>
+                                    <strong id="dashboard-wins">0</strong>
+                                    <span>VITÓRIAS</span>
+                                </div>
+
+                                <div>
+                                    <strong id="dashboard-draws">0</strong>
+                                    <span>EMPATES</span>
+                                </div>
+
+                                <div>
+                                    <strong id="dashboard-losses">0</strong>
+                                    <span>DERROTAS</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="performance-divider"></div>
+
+
+                            <div class="performance-goals">
+
+                                <div>
+                                    <span>GOLS MARCADOS</span>
+                                    <strong id="dashboard-goals">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>GOLS SOFRIDOS</span>
+                                    <strong id="dashboard-conceded">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- NOTÍCIAS -->
+
+                        <article class="dashboard-panel news-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <span class="section-kicker">ULTIME NOTIZIE</span>
+                                    <h3>Últimas notícias</h3>
+                                </div>
+
+                                <button class="text-action" data-navigate="noticias">
+                                    TODAS →
+                                </button>
+
+                            </div>
+
+
+                            <div id="dashboard-news-list" class="news-list">
+
+                                <div class="empty-state">
+                                    <span>▤</span>
+                                    <strong>Nenhuma notícia publicada</strong>
+                                    <small>As novidades da Itália aparecerão aqui.</small>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ARTILHEIROS -->
+
+                        <article class="dashboard-panel top-scorers-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <span class="section-kicker">CLASSIFICA</span>
+                                    <h3>Artilheiros</h3>
+                                </div>
+
+                                <button class="text-action" data-navigate="estatisticas">
+                                    RANKING →
+                                </button>
+
+                            </div>
+
+
+                            <div id="dashboard-top-scorers" class="scorers-list">
+
+                                <div class="empty-state">
+                                    <span>⚽</span>
+                                    <strong>Sem artilheiros registrados</strong>
+                                    <small>Os destaques aparecerão conforme as estatísticas forem cadastradas.</small>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- RODAPÉ CENTRAL -->
+
+                    <div class="dashboard-footer">
+
+                        <span>ITALIA TPS FOOTBALL</span>
+
+                        <span>LA PASSIONE NON HA LIMITI.</span>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     02. JOGADORES
+                =================================== -->
+
+                <section class="page" id="page-jogadores">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">LA NOSTRA SQUADRA</span>
+                            <h2>Calciatori</h2>
+                            <p>Conheça os atletas que representam a Itália.</p>
+                        </div>
+
+                        <button class="btn-primary admin-only" id="add-player-btn">
+                            + ADICIONAR JOGADOR
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESUMO DO ELENCO -->
+
+                    <div class="roster-summary">
+
+                        <div>
+                            <span>JOGADORES</span>
+                            <strong id="roster-total">0</strong>
+                        </div>
+
+                        <div>
+                            <span>CONVOCADOS</span>
+                            <strong id="roster-called">0</strong>
+                        </div>
+
+                        <div>
+                            <span>GOLEIROS</span>
+                            <strong id="roster-goalkeepers">0</strong>
+                        </div>
+
+                        <div>
+                            <span>LINHA</span>
+                            <strong id="roster-outfield">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="roster-toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="player-search" placeholder="Pesquisar jogador...">
+                        </div>
+
+                        <select id="player-position-filter">
+                            <option value="all">Todas as posições</option>
+                            <option value="Goleiro">Goleiro</option>
+                            <option value="Zagueiro">Zagueiro</option>
+                            <option value="Meia">Meia</option>
+                            <option value="Atacante">Atacante</option>
+                            <option value="Ala">Ala</option>
+                        </select>
+
+                        <select id="player-status-filter">
+                            <option value="all">Todos os jogadores</option>
+                            <option value="convocado">Convocados</option>
+                            <option value="nao-convocado">Não convocados</option>
+                            <option value="ativo">Ativos</option>
+                            <option value="inativo">Inativos</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- LISTAGEM -->
+
+                    <div class="roster-heading">
+                        <h3>ELENCO OFICIAL</h3>
+                        <span id="roster-results">0 jogadores</span>
+                    </div>
+
+
+                    <div id="players-grid" class="players-grid">
+
+                        <div class="empty-state">
+                            <span>♙</span>
+                            <strong>Nenhum jogador cadastrado</strong>
+                            <small>Adicione os primeiros representantes da Itália.</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODAL JOGADOR -->
+
+                    <div class="modal" id="player-modal">
+
+                        <div class="modal-overlay" data-close-modal="player-modal"></div>
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <div>
+                                    <span class="section-kicker">GESTIONE SQUADRA</span>
+                                    <h3 id="player-modal-title">Adicionar jogador</h3>
+                                </div>
+
+                                <button class="modal-close" data-close-modal="player-modal">&times;</button>
+                            </div>
+
+
+                            <form id="player-form">
+
+                                <input type="hidden" id="player-id">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group full-width">
+                                        <label for="player-name">Nick do jogador *</label>
+                                        <input type="text" id="player-name" required placeholder="Ex: Lemos">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-team">Time atual *</label>
+                                        <input type="text" id="player-team" required placeholder="Nome do clube">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-number">Numeração *</label>
+                                        <input type="number" id="player-number" min="1" max="99" required placeholder="Ex: 10">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-position">Posição *</label>
+                                        <select id="player-position" required>
+                                            <option value="">Selecionar</option>
+                                            <option value="Goleiro">Goleiro</option>
+                                            <option value="Zagueiro">Zagueiro</option>
+                                            <option value="Meia">Meia</option>
+                                            <option value="Atacante">Atacante</option>
+                                            <option value="Ala">Ala</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-nationality">Nacionalidade</label>
+                                        <input type="text" id="player-nationality" value="Italiana">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-callup">Convocação</label>
+                                        <select id="player-callup">
+                                            <option value="convocado">Convocado</option>
+                                            <option value="nao-convocado">Não convocado</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-status">Situação</label>
+                                        <select id="player-status">
+                                            <option value="ativo">Ativo</option>
+                                            <option value="inativo">Inativo</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-games">Jogos</label>
+                                        <input type="number" id="player-games" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-goals">Gols</label>
+                                        <input type="number" id="player-goals" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="player-assists">Assistências</label>
+                                        <input type="number" id="player-assists" min="0" value="0">
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn-secondary" data-close-modal="player-modal">
+                                        CANCELAR
+                                    </button>
+
+                                    <button type="submit" class="btn-primary">
+                                        SALVAR JOGADOR
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     03. ESTATÍSTICAS
+                =================================== -->
+
+                <section class="page" id="page-estatisticas">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">DATI E PRESTAZIONI</span>
+                            <h2>Performance</h2>
+                            <p>Os números e os destaques da seleção italiana.</p>
+                        </div>
+
+                        <div class="season-tag">
+                            TEMPORADA <strong id="statistics-season">S1</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="stats-overview performance-overview">
+
+                        <article class="overview-card">
+                            <span>PARTIDAS</span>
+                            <strong id="stats-matches">0</strong>
+                            <small>Jogos disputados</small>
+                        </article>
+
+                        <article class="overview-card">
+                            <span>VITÓRIAS</span>
+                            <strong id="stats-wins">0</strong>
+                            <small>Resultados positivos</small>
+                        </article>
+
+                        <article class="overview-card">
+                            <span>GOLS</span>
+                            <strong id="stats-goals">0</strong>
+                            <small>Gols marcados</small>
+                        </article>
+
+                        <article class="overview-card">
+                            <span>APROVEITAMENTO</span>
+                            <strong id="stats-percentage">0%</strong>
+                            <small>Desempenho geral</small>
+                        </article>
+
+                    </div>
+
+
+                    <!-- ESTATÍSTICAS COLETIVAS -->
+
+                    <div class="statistics-grid">
+
+                        <article class="dashboard-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">RISULTATI</span>
+                                    <h3>Desempenho coletivo</h3>
+                                </div>
+                            </div>
+
+                            <div class="collective-stats">
+
+                                <div>
+                                    <span>Vitórias</span>
+                                    <strong id="collective-wins">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Empates</span>
+                                    <strong id="collective-draws">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Derrotas</span>
+                                    <strong id="collective-losses">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Gols marcados</span>
+                                    <strong id="collective-goals">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Gols sofridos</span>
+                                    <strong id="collective-conceded">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Saldo de gols</span>
+                                    <strong id="collective-balance">0</strong>
+                                </div>
+
+                            </div>
+
+                            <button class="btn-secondary admin-only" id="edit-team-stats">
+                                EDITAR ESTATÍSTICAS
+                            </button>
+
+                        </article>
+
+
+                        <!-- RANKING DE ARTILHEIROS -->
+
+                        <article class="dashboard-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">CAPOCANNONIERI</span>
+                                    <h3>Ranking de artilheiros</h3>
+                                </div>
+                            </div>
+
+                            <div id="statistics-scorers" class="scorers-list">
+
+                                <div class="empty-state">
+                                    <span>⚽</span>
+                                    <strong>Nenhum dado disponível</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- ASSISTÊNCIAS -->
+
+                        <article class="dashboard-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">ASSISTENZE</span>
+                                    <h3>Ranking de assistentes</h3>
+                                </div>
+                            </div>
+
+                            <div id="statistics-assists" class="scorers-list">
+
+                                <div class="empty-state">
+                                    <span>✦</span>
+                                    <strong>Nenhum dado disponível</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- MODAL ESTATÍSTICAS -->
+
+                    <div class="modal" id="team-stats-modal">
+
+                        <div class="modal-overlay" data-close-modal="team-stats-modal"></div>
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <div>
+                                    <span class="section-kicker">GESTIONE STATISTICHE</span>
+                                    <h3>Estatísticas coletivas</h3>
+                                </div>
+                                <button class="modal-close" data-close-modal="team-stats-modal">&times;</button>
+                            </div>
+
+                            <form id="team-stats-form">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label for="team-matches">Partidas</label>
+                                        <input type="number" id="team-matches" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="team-wins">Vitórias</label>
+                                        <input type="number" id="team-wins" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="team-draws">Empates</label>
+                                        <input type="number" id="team-draws" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="team-losses">Derrotas</label>
+                                        <input type="number" id="team-losses" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="team-goals">Gols marcados</label>
+                                        <input type="number" id="team-goals" min="0" value="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="team-conceded">Gols sofridos</label>
+                                        <input type="number" id="team-conceded" min="0" value="0">
+                                    </div>
+
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn-secondary" data-close-modal="team-stats-modal">
+                                        CANCELAR
+                                    </button>
+
+                                    <button type="submit" class="btn-primary">
+                                        SALVAR DADOS
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     04. TEMPORADAS
+                =================================== -->
+
+                <section class="page" id="page-temporadas">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">STORIA E CONTINUITÀ</span>
+                            <h2>Stagioni</h2>
+                            <p>Acompanhe a trajetória da Itália ao longo das temporadas.</p>
+                        </div>
+
+                        <button class="btn-primary admin-only" id="advance-season-btn">
+                            AVANÇAR TEMPORADA →
+                        </button>
+
+                    </div>
+
+
+                    <!-- TEMPORADA ATUAL -->
+
+                    <article class="current-season-card">
+
+                        <div class="current-season-background"></div>
+
+                        <div class="current-season-content">
+
+                            <span>STAGIONE IN CORSO</span>
+
+                            <h3 id="current-season-number">S1</h3>
+
+                            <p id="current-season-description">
+                                Temporada atual da seleção italiana.
+                            </p>
+
+                            <div class="current-season-info">
+
+                                <div>
+                                    <small>STATUS</small>
+                                    <strong>EM ANDAMENTO</strong>
+                                </div>
+
+                                <div>
+                                    <small>ELENCO</small>
+                                    <strong id="season-player-count">0 JOGADORES</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <img src="assets/italia.png" alt="Itália" class="current-season-logo">
+
+                    </article>
+
+
+                    <!-- DETALHES DA TEMPORADA -->
+
+                    <div class="season-details-grid">
+
+                        <article class="dashboard-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">RIEPILOGO</span>
+                                    <h3>Resumo da temporada</h3>
+                                </div>
+                            </div>
+
+                            <div class="season-summary-list">
+
+                                <div>
+                                    <span>Jogos disputados</span>
+                                    <strong id="season-matches">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Vitórias</span>
+                                    <strong id="season-wins">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Gols marcados</span>
+                                    <strong id="season-goals">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Conquistas</span>
+                                    <strong id="season-trophies">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="dashboard-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">MEMORIA</span>
+                                    <h3>Registro histórico</h3>
+                                </div>
+                            </div>
+
+                            <p class="panel-description">
+                                Todas as temporadas encerradas permanecem disponíveis para consulta, preservando os registros históricos da seleção.
+                            </p>
+
+                            <div class="history-highlight">
+                                <span>✦</span>
+                                <div>
+                                    <strong id="season-history-count">0</strong>
+                                    <small>Temporadas arquivadas</small>
+                                </div>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- HISTÓRICO -->
+
+                    <div class="history-section">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-kicker">ARCHIVIO STORICO</span>
+                                <h3>Histórico de temporadas</h3>
+                            </div>
+                        </div>
+
+                        <div id="seasons-history" class="seasons-history">
+
+                            <div class="empty-state">
+                                <span>◷</span>
+                                <strong>Nenhuma temporada encerrada</strong>
+                                <small>O histórico será construído ao longo da trajetória italiana.</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     05. TROFÉUS
+                =================================== -->
+
+                <section class="page" id="page-trofeus">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">GLORIA E TRADIZIONE</span>
+                            <h2>Palmarès</h2>
+                            <p>As conquistas que fazem parte da história da Itália.</p>
+                        </div>
+
+                        <button class="btn-primary admin-only" id="add-trophy-btn">
+                            + ADICIONAR TROFÉU
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONTADOR DE TÍTULOS -->
+
+                    <div class="trophy-banner">
+
+                        <div>
+                            <span>IL NOSTRO PALMARÈS</span>
+                            <strong id="trophy-total">0</strong>
+                            <small>TÍTULOS CONQUISTADOS</small>
+                        </div>
+
+                        <div class="trophy-banner-symbol">♜</div>
+
+                    </div>
+
+
+                    <!-- LISTAGEM DE TROFÉUS -->
+
+                    <div class="trophy-heading">
+
+                        <div>
+                            <span class="section-kicker">COLLEZIONE UFFICIALE</span>
+                            <h3>Nossa galeria de conquistas</h3>
+                        </div>
+
+                        <span id="trophy-results">0 conquistas</span>
+
+                    </div>
+
+
+                    <div id="trophies-grid" class="trophies-grid">
+
+                        <div class="empty-state">
+                            <span>♜</span>
+                            <strong>Nenhum troféu registrado</strong>
+                            <small>As conquistas da Itália aparecerão nesta galeria.</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODAL TROFÉU -->
+
+                    <div class="modal" id="trophy-modal">
+
+                        <div class="modal-overlay" data-close-modal="trophy-modal"></div>
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <div>
+                                    <span class="section-kicker">COLLEZIONE TROFEI</span>
+                                    <h3>Adicionar troféu</h3>
+                                </div>
+
+                                <button class="modal-close" data-close-modal="trophy-modal">&times;</button>
+                            </div>
+
+
+                            <form id="trophy-form">
+
+                                <input type="hidden" id="trophy-id">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group full-width">
+                                        <label for="trophy-name">Nome da competição *</label>
+                                        <input type="text" id="trophy-name" required placeholder="Ex: Copa do Mundo TPS">
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+
+                                        <label for="trophy-image">Logo da competição</label>
+
+                                        <input type="file" id="trophy-image" accept="image/png,image/jpeg,image/webp">
+
+                                        <div class="image-preview" id="trophy-image-preview">
+                                            <span>+</span>
+                                            <small>Pré-visualização do logo</small>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="trophy-quantity">Quantidade de títulos *</label>
+                                        <input type="number" id="trophy-quantity" min="1" value="1" required>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="trophy-seasons">Temporadas conquistadas *</label>
+                                        <input type="text" id="trophy-seasons" required placeholder="Ex: S1, S3, S5">
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+                                        <label for="trophy-description">Descrição</label>
+                                        <textarea id="trophy-description" rows="3" placeholder="Informações adicionais sobre a conquista..."></textarea>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-actions">
+
+                                    <button type="button" class="btn-secondary" data-close-modal="trophy-modal">
+                                        CANCELAR
+                                    </button>
+
+                                    <button type="submit" class="btn-primary">
+                                        SALVAR TROFÉU
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     06. NOTÍCIAS
+                =================================== -->
+
+                <section class="page" id="page-noticias">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">INFORMAZIONE UFFICIALE</span>
+                            <h2>Notizie</h2>
+                            <p>As últimas informações e comunicados da Itália.</p>
+                        </div>
+
+                        <button class="btn-primary admin-only" id="add-news-btn">
+                            + PUBLICAR NOTÍCIA
+                        </button>
+
+                    </div>
+
+
+                    <!-- DESTAQUE -->
+
+                    <div id="featured-news" class="featured-news">
+
+                        <div class="featured-news-placeholder">
+                            <span>ITALIA TPS</span>
+                            <h3>AS NOTÍCIAS DA SELEÇÃO COMEÇAM AQUI.</h3>
+                            <p>Os principais acontecimentos da Itália serão publicados neste espaço.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TODAS AS NOTÍCIAS -->
+
+                    <div class="news-section-heading">
+
+                        <div>
+                            <span class="section-kicker">ULTIMI AGGIORNAMENTI</span>
+                            <h3>Últimas publicações</h3>
+                        </div>
+
+                        <span id="news-count">0 notícias</span>
+
+                    </div>
+
+
+                    <div id="news-grid" class="news-grid">
+
+                        <div class="empty-state">
+                            <span>▤</span>
+                            <strong>Nenhuma notícia publicada</strong>
+                            <small>Acompanhe aqui as novidades da seleção.</small>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODAL NOTÍCIA -->
+
+                    <div class="modal" id="news-modal">
+
+                        <div class="modal-overlay" data-close-modal="news-modal"></div>
+
+                        <div class="modal-content modal-large">
+
+                            <div class="modal-header">
+                                <div>
+                                    <span class="section-kicker">REDAZIONE ITALIA</span>
+                                    <h3>Publicar notícia</h3>
+                                </div>
+
+                                <button class="modal-close" data-close-modal="news-modal">&times;</button>
+                            </div>
+
+
+                            <form id="news-form">
+
+                                <input type="hidden" id="news-id">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group full-width">
+                                        <label for="news-title">Título *</label>
+                                        <input type="text" id="news-title" required placeholder="Título da publicação">
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+                                        <label for="news-description">Resumo</label>
+                                        <input type="text" id="news-description" placeholder="Breve descrição da notícia">
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+                                        <label for="news-content">Conteúdo *</label>
+                                        <textarea id="news-content" rows="7" required placeholder="Escreva a notícia completa..."></textarea>
+                                    </div>
+
+
+                                    <div class="form-group full-width">
+                                        <label for="news-image">Imagem da publicação</label>
+                                        <input type="file" id="news-image" accept="image/png,image/jpeg,image/webp">
+
+                                        <div class="image-preview" id="news-image-preview">
+                                            <span>+</span>
+                                            <small>Pré-visualização da imagem</small>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="news-category">Categoria</label>
+                                        <select id="news-category">
+                                            <option value="Comunicado">Comunicado</option>
+                                            <option value="Convocação">Convocação</option>
+                                            <option value="Competição">Competição</option>
+                                            <option value="Elenco">Elenco</option>
+                                            <option value="Resultados">Resultados</option>
+                                            <option value="Outros">Outros</option>
+                                        </select>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="news-featured">Destaque</label>
+                                        <select id="news-featured">
+                                            <option value="false">Publicação normal</option>
+                                            <option value="true">Destacar na página inicial</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-actions">
+
+                                    <button type="button" class="btn-secondary" data-close-modal="news-modal">
+                                        CANCELAR
+                                    </button>
+
+                                    <button type="submit" class="btn-primary">
+                                        PUBLICAR NOTÍCIA
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     07. INFORMAÇÕES
+                =================================== -->
+
+                <section class="page" id="page-informacoes">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">FEDERAZIONE</span>
+                            <h2>Informações</h2>
+                            <p>Conheça a identidade e os responsáveis pela seleção.</p>
+                        </div>
+
+                        <button class="btn-secondary admin-only" id="edit-club-info">
+                            EDITAR INFORMAÇÕES
+                        </button>
+
+                    </div>
+
+
+                    <div class="club-profile-banner">
+
+                        <img src="assets/italia.png" alt="Escudo da Itália">
+
+                        <div>
+                            <span>REPUBBLICA ITALIANA</span>
+                            <h3>ITALIA</h3>
+                            <p>SELEÇÃO NACIONAL TPS FOOTBALL</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="information-grid">
+
+                        <article class="dashboard-panel">
+
+                            <span class="section-kicker">IDENTITÀ</span>
+                            <h3>Identidade da seleção</h3>
+
+                            <div class="information-list">
+
+                                <div>
+                                    <span>Nome oficial</span>
+                                    <strong>Itália TPS</strong>
+                                </div>
+
+                                <div>
+                                    <span>País</span>
+                                    <strong>Itália 🇮🇹</strong>
+                                </div>
+
+                                <div>
+                                    <span>Continente</span>
+                                    <strong>Europa</strong>
+                                </div>
+
+                                <div>
+                                    <span>Modalidade</span>
+                                    <strong>TPS Futebol de Rua</strong>
+                                </div>
+
+                                <div>
+                                    <span>Temporada atual</span>
+                                    <strong id="info-season">S1</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="dashboard-panel">
+
+                            <span class="section-kicker">DIREZIONE</span>
+                            <h3>Direção administrativa</h3>
+
+                            <div class="information-list">
+
+                                <div>
+                                    <span>Presidente</span>
+                                    <strong id="info-president">Koee_annaa</strong>
+                                </div>
+
+                                <div>
+                                    <span>Administrador</span>
+                                    <strong>Lemos</strong>
+                                </div>
+
+                                <div>
+                                    <span>Plataforma</span>
+                                    <strong>TPS Football</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="club-motto">
+                        <span>🇮🇹</span>
+                        <h3>LA PASSIONE NON HA LIMITI.</h3>
+                        <p>A paixão pelo futebol não tem limites.</p>
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==================================
+                     08. ADMINISTRAÇÃO
+                =================================== -->
+
+                <section class="page" id="page-admin">
+
+                    <div class="page-header">
+
+                        <div>
+                            <span class="section-kicker">AREA RISERVATA</span>
+                            <h2>Administração</h2>
+                            <p>Gerenciamento oficial da Itália TPS.</p>
+                        </div>
+
+                        <div class="admin-status">
+                            <span class="status-dot"></span>
+                            PAINEL ADMINISTRATIVO
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOAS-VINDAS -->
+
+                    <div class="admin-welcome">
+
+                        <div>
+                            <span>AREA AMMINISTRAZIONE</span>
+                            <h3>Benvenuto, <strong id="admin-name">Lemos</strong>.</h3>
+                            <p>Gerencie a estrutura e as informações da seleção italiana.</p>
+                        </div>
+
+                        <div class="admin-welcome-symbol">
+                            🇮🇹
+                        </div>
+
+                    </div>
+
+
+                    <!-- AÇÕES ADMINISTRATIVAS -->
+
+                    <div class="admin-actions-grid">
+
+                        <button class="admin-action-card" data-admin-action="jogadores">
+                            <span>♙</span>
+                            <strong>Gerenciar elenco</strong>
+                            <small>Adicionar e editar jogadores</small>
+                            <b>→</b>
+                        </button>
+
+                        <button class="admin-action-card" data-admin-action="estatisticas">
+                            <span>▥</span>
+                            <strong>Estatísticas</strong>
+                            <small>Atualizar dados esportivos</small>
+                            <b>→</b>
+                        </button>
+
+                        <button class="admin-action-card" data-admin-action="temporadas">
+                            <span>◷</span>
+                            <strong>Temporadas</strong>
+                            <small>Avançar e consultar temporadas</small>
+                            <b>→</b>
+                        </button>
+
+                        <button class="admin-action-card" data-admin-action="trofeus">
+                            <span>♜</span>
+                            <strong>Sala de troféus</strong>
+                            <small>Gerenciar conquistas</small>
+                            <b>→</b>
+                        </button>
+
+                        <button class="admin-action-card" data-admin-action="noticias">
+                            <span>▤</span>
+                            <strong>Notícias</strong>
+                            <small>Publicar e editar notícias</small>
+                            <b>→</b>
+                        </button>
+
+                        <button class="admin-action-card" data-admin-action="informacoes">
+                            <span>◎</span>
+                            <strong>Informações</strong>
+                            <small>Dados oficiais da seleção</small>
+                            <b>→</b>
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESUMO ADMIN -->
+
+                    <div class="dashboard-panel admin-summary-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="section-kicker">CONTROLLO GENERALE</span>
+                                <h3>Resumo administrativo</h3>
+                            </div>
+                        </div>
+
+                        <div class="admin-summary-grid">
+
+                            <div>
+                                <span>Jogadores</span>
+                                <strong id="admin-total-players">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Notícias</span>
+                                <strong id="admin-total-news">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Títulos</span>
+                                <strong id="admin-total-trophies">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Temporada</span>
+                                <strong id="admin-current-season">S1</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="btn-secondary admin-logout" id="admin-logout">
+                        SAIR DA ADMINISTRAÇÃO
+                    </button>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- ======================================
+                 RODAPÉ GERAL
+            ======================================= -->
+
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+                    <img src="assets/italia.png" alt="Itália">
+                    <div>
+                        <strong>ITALIA TPS</strong>
+                        <small>FEDERAZIONE TPS FOOTBALL</small>
+                    </div>
+                </div>
+
+                <div class="footer-center">
+                    LA PASSIONE NON HA LIMITI.
+                </div>
+
+                <div class="footer-right">
+                    <span>© 2026 ITALIA TPS</span>
+                    <span>POWERED BY LEMOS</span>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         MODAL DE LOGIN ADMINISTRATIVO
+    =========================================== -->
+
+    <div class="modal login-modal" id="login-modal">
+
+        <div class="modal-overlay" data-close-modal="login-modal"></div>
+
+        <div class="modal-content login-content">
+
+            <button class="modal-close login-close" data-close-modal="login-modal">
+                &times;
+            </button>
+
+
+            <div class="login-brand">
+
+                <img src="assets/italia.png" alt="Itália">
+
+                <span>AREA RISERVATA</span>
+
+                <h2>ADMINISTRAZIONE</h2>
+
+                <p>Acesso exclusivo à administração da seleção italiana.</p>
+
+            </div>
+
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="login-username">Usuário</label>
+
+                    <input type="text" id="login-username" autocomplete="username" placeholder="Digite seu usuário" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="login-password">Senha</label>
+
+                    <input type="password" id="login-password" autocomplete="current-password" placeholder="Digite sua senha" required>
+
+                </div>
+
+
+                <p id="login-error" class="login-error"></p>
+
+
+                <button type="submit" class="btn-primary login-submit">
+                    ENTRAR NO PAINEL →
+                </button>
+
+            </form>
+
+
+            <div class="login-footer">
+                <span>🇮🇹</span>
+                ITALIA TPS FOOTBALL · ACCESSO PROTETTO
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         MODAL DE CONFIRMAÇÃO
+    =========================================== -->
+
+    <div class="modal" id="confirm-modal">
+
+        <div class="modal-overlay" data-close-modal="confirm-modal"></div>
+
+        <div class="modal-content confirm-content">
+
+            <div class="confirm-icon">!</div>
+
+            <h3 id="confirm-title">Confirmar ação?</h3>
+
+            <p id="confirm-message">
+                Deseja realmente continuar?
+            </p>
+
+            <div class="form-actions">
+
+                <button type="button" class="btn-secondary" id="confirm-cancel">
+                    CANCELAR
+                </button>
+
+                <button type="button" class="btn-primary" id="confirm-accept">
+                    CONFIRMAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         SCRIPTS
+    =========================================== -->
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- ARQUIVOS PRINCIPAIS (COMPATÍVEL COM TESTE LOCAL E SERVIDOR ONLINE) -->
+
+    <script src="JS/script.js"></script>
+    <script src="JS/supabase.js"></script>
+    <script src="JS/painel.js"></script>
+    <script src="JS/jogadores.js"></script>
+    <script src="JS/estatisticas.js"></script>
+    <script src="JS/temporadas.js"></script>
+    <script src="JS/trofeus.js"></script>
+    <script src="JS/noticias.js"></script>
+    <script src="JS/admin.js"></script>
+
+</body>
+
+</html>
